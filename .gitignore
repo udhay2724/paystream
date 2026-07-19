@@ -1,0 +1,5 @@
+# Project exclude paths
+/account-service/target/
+/aop-commons/target/
+/api-gateway/target/
+/payment-service/target/

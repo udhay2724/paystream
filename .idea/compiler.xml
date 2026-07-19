@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="aop-commons (3)" />
+        <module name="aop-commons (4)" />
+        <module name="aop-commons (5)" />
+        <module name="aop-commons (6)" />
+        <module name="aop-commons (1)" />
+        <module name="notification-service" />
+        <module name="aop-commons (2)" />
+        <module name="load-test-harness" />
+        <module name="payment-service" />
+        <module name="aop-commons" />
+        <module name="api-gateway" />
+        <module name="transaction-service" />
+        <module name="account-service" />
+      </profile>
+    </annotationProcessing>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="account-service" options="-parameters" />
+      <module name="aop-commons" options="-parameters" />
+      <module name="aop-commons (1)" options="-parameters" />
+      <module name="aop-commons (2)" options="-parameters" />
+      <module name="aop-commons (3)" options="-parameters" />
+      <module name="aop-commons (4)" options="-parameters" />
+      <module name="aop-commons (5)" options="-parameters" />
+      <module name="aop-commons (6)" options="-parameters" />
+      <module name="api-gateway" options="-parameters" />
+      <module name="load-test-harness" options="-parameters" />
+      <module name="notification-service" options="-parameters" />
+      <module name="payment-service" options="-parameters" />
+      <module name="transaction-service" options="-parameters" />
+    </option>
+  </component>
+</project>

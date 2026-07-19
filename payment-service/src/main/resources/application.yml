@@ -1,0 +1,74 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: payment-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/paystream?currentSchema=payments
+    username: paystream
+    password: paystream123
+    hikari:
+      maximum-pool-size: 15
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        default_schema: payments
+        format_sql: true
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+      # acks=all: wait for ALL replicas to confirm — prevents data loss
+      acks: all
+      properties:
+        enable.idempotence: true  # Kafka-level idempotency (no duplicate messages)
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+# Resilience4j configuration
+resilience4j:
+  circuitbreaker:
+    instances:
+      bankAdapter:
+        # After 50% of calls fail in a 10-second window, OPEN the circuit
+        slidingWindowType: TIME_BASED
+        slidingWindowSize: 10
+        failureRateThreshold: 50
+        # Wait 30 seconds before trying again (HALF-OPEN state)
+        waitDurationInOpenState: 30s
+        # In HALF-OPEN, allow 3 test calls to decide if service recovered
+        permittedNumberOfCallsInHalfOpenState: 3
+        # Expose circuit state in /actuator/health
+        registerHealthIndicator: true
+  retry:
+    instances:
+      bankAdapter:
+        maxAttempts: 3
+        waitDuration: 500ms
+        enableExponentialBackoff: true
+        exponentialBackoffMultiplier: 2.0
+        # Only retry on these exceptions
+        retryExceptions:
+          - java.io.IOException
+          - java.net.SocketTimeoutException
+  bulkhead:
+    instances:
+      bankAdapter:
+        # Max 20 concurrent calls to bank API — protects against thread exhaustion
+        maxConcurrentCalls: 20
+        maxWaitDuration: 100ms
+# Account service URL (this service calls account-service for debit)
+paystream:
+  account-service-url: http://localhost:8081
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus,metrics,circuitbreakers

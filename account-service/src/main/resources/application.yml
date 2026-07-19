@@ -1,0 +1,40 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: account-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/paystream?currentSchema=accounts
+    username: paystream
+    password: paystream123
+    # HikariCP is the connection pool — it keeps DB connections open and reuses them
+    # Opening a new DB connection is slow (100ms+), reusing is fast (<1ms)
+    hikari:
+      maximum-pool-size: 10    # max concurrent DB connections
+      minimum-idle: 2          # keep at least 2 connections warm
+      connection-timeout: 2000 # fail after 2s if no connection available
+  jpa:
+    hibernate:
+      ddl-auto: update   # auto-create tables from @Entity classes (use 'validate' in prod)
+    show-sql: true       # print SQL queries to console — useful for debugging
+    properties:
+      hibernate:
+        default_schema: accounts
+        format_sql: true
+  data:
+    redis:
+      host: localhost
+      port: 6379
+    cache:
+      type: redis
+      redis:
+        time-to-live: 300000  # cache entries expire after 5 minutes (300,000 ms)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics  # expose these actuator endpoints
+  metrics:
+    export:
+      prometheus:
+        enabled: true

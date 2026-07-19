@@ -1,0 +1,30 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: api-gateway
+  security:
+    jwt:
+      secret: paystream-dev-secret-key-must-be-at-least-256-bits-long-for-HS256
+      expiry-hours: 24
+  cloud:
+    gateway:
+      # Global CORS configuration — allows browser clients to call the API
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins: '*'
+            allowedMethods: [ GET, POST, PUT, DELETE, OPTIONS ]
+            allowedHeaders: '*'
+      # Default filters applied to ALL routes
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Origin RETAIN_UNIQUE
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  management:
+    endpoint:
+      web:
+        exposure:
+          include: health,gateway,prometheus
