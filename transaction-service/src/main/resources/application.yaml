@@ -1,0 +1,34 @@
+server:
+  port: 8083
+spring:
+  application:
+    name: transaction-service
+  datasource:
+    uri: jdbc:postgresql://localhost:5432/paystream?currentSchema=transactions
+    username: paystream
+    password: paystream123
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 2000
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        default_schema: transactions
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: transaction-service
+      auto-offset-reset:  earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: '*'
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus,metrics
